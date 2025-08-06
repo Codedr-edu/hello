@@ -1,0 +1,228 @@
+/* PLEASE NOTE: THESE TAILWIND IMPORTS SHOULD NEVER BE DELETED */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+/* DO NOT DELETE THESE TAILWIND IMPORTS, OTHERWISE THE STYLING WILL NOT RENDER AT ALL */
+@layer base {
+  body {
+    @apply bg-celestial-night text-celestial-moonlight overflow-x-hidden;
+  }
+}
+@layer components {
+  .celestial-bg {
+    background: linear-gradient(to bottom, #0A0A1B, #1A1A3A, #2D1B69, #4C1D95, #7C3AED);
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+  }
+  .celestial-container {
+    @apply relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .gradient-text {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(90deg, #E5E7EB, #F59E0B, #7C3AED);
+    background-size: 200% auto;
+    animation: gradientShift 8s ease infinite;
+  }
+  .rainbow-text {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(
+      90deg, 
+      #FF0000, #FF9900, #FFFF00, 
+      #00FF00, #0099FF, #6633FF, #FF0066, #FF0000
+    );
+    background-size: 200% auto;
+    animation: rainbowShift 8s linear infinite;
+  }
+  .rainbow-border {
+    position: relative;
+    z-index: 0;
+    border-radius: 0.5rem;
+  }
+  .rainbow-border:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2px;
+    border-radius: 0.6rem;
+    background: linear-gradient(
+      45deg, 
+      #FF0000, #FF9900, #FFFF00, 
+      #00FF00, #0099FF, #6633FF, 
+      #FF0066, #FF0000
+    );
+    background-size: 400% 400%;
+    animation: rainbowShift 4s linear infinite;
+    opacity: 0.7;
+  }
+  .rainbow-glow {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5),
+                0 0 40px rgba(255, 0, 0, 0.2),
+                0 0 60px rgba(0, 255, 0, 0.2),
+                0 0 80px rgba(0, 0, 255, 0.2);
+    animation: rainbowPulse 5s ease-in-out infinite;
+  }
+  .rainbow-ring {
+    position: relative;
+  }
+  .rainbow-ring:before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #FF0000, #FF9900, #FFFF00, 
+      #00FF00, #0099FF, #6633FF, 
+      #FF0066, #FF0000
+    );
+    animation: rainbowSpin 12s linear infinite;
+    z-index: -1;
+  }
+  .rainbow-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1;
+  }
+  .rainbow-button:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg, 
+      #FF0000, #FF9900, #FFFF00, 
+      #00FF00, #0099FF, #6633FF, 
+      #FF0066, #FF0000
+    );
+    background-size: 200% 200%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    animation: rainbowFlow 10s linear infinite;
+  }
+  .rainbow-button:hover:before {
+    opacity: 0.8;
+  }
+  .rainbow-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .rainbow-shimmer:after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(45deg);
+    animation: shimmer 3s infinite;
+  }
+  .rainbow-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: float-complex 5s ease-in-out infinite;
+  }
+  .sun-glow {
+    box-shadow: 0 0 40px 5px rgba(245, 158, 11, 0.6);
+  }
+  .moon-glow {
+    box-shadow: 0 0 40px 5px rgba(229, 231, 235, 0.4);
+  }
+  .celestial-glow {
+    box-shadow: 0 0 30px 2px rgba(124, 58, 237, 0.5);
+  }
+  .premium-glow {
+    box-shadow: 0 0 25px 2px rgba(245, 158, 11, 0.4);
+  }
+  .magic-border {
+    position: relative;
+    z-index: 0;
+    border-radius: 0.5rem;
+  }
+  .magic-border:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2px;
+    border-radius: 0.6rem;
+    background: linear-gradient(45deg, #F59E0B, #7C3AED, #F59E0B, #7C3AED);
+    background-size: 400% 400%;
+    animation: gradientShift 4s ease infinite;
+    opacity: 0.7;
+  }
+  .shimmer-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-effect:hover:after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 300%;
+    height: 200%;
+    background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(30deg);
+    transition: all 0.7s;
+    animation: shimmer 1.5s forwards;
+  }
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%) rotate(30deg);
+    }
+    100% {
+      transform: translateX(100%) rotate(30deg);
+    }
+  }
+  .hover-lift {
+    transition: all 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px -10px rgba(124, 58, 237, 0.4);
+  }
+  .glass-card {
+    @apply backdrop-blur-md bg-opacity-20 bg-celestial-midnight border border-celestial-purple border-opacity-30 rounded-xl transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply bg-opacity-30 border-opacity-60 celestial-glow;
+    transform: translateY(-5px);
+  }
+  .module-card {
+    @apply glass-card p-6 h-full;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .module-card:hover {
+    @apply celestial-glow;
+    transform: translateY(-10px) scale(1.03);
+  }
+  .module-card:hover .module-icon {
+    @apply text-celestial-gold;
+    transform: scale(1.1) rotate(5deg);
+  }
+  .module-icon {
+    @apply text-celestial-violet mb-4 transition-all duration-300;
+  }
+  .star {
+    @apply absolute rounded-full bg-white;
+    width: 2px;
+    height: 2px;
+    opacity: 0.3;
+  }
+}
